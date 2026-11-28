@@ -1,0 +1,8 @@
+{
+  "name": "leery-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Leery marketplace demo: shopping, services and seller center",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
