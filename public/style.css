@@ -315,3 +315,91 @@ footer{margin-top:35px;padding:28px 0 0;background:#fff;border-top:1px solid #e5
  .footer-bottom{gap:8px;flex-direction:column}
  .cart{padding:13px}
 }
+
+
+/* Mobile reference refinement: image-safe product cards and compact shopping home */
+.product,.productart{min-width:0}
+.productart{height:auto!important;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.productart img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center center!important;padding:12px!important;box-sizing:border-box;background:#fff}
+.productart.image-fallback img{display:none!important}
+.productart .fallback-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:clamp(32px,7vw,64px)}
+.productbody{min-width:0}
+.productbody h3{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.productbody .price-line{gap:5px}
+.productbody .price{white-space:nowrap}
+.benefit-strip{display:flex;align-items:center;justify-content:space-around;background:#454545;color:#fff;border-radius:3px;padding:11px 6px;margin:0 0 12px;font-size:12px;font-weight:700}
+.benefit-strip i{height:20px;border-left:1px solid #aaa}
+.voucher-strip{background:linear-gradient(110deg,#fff4e9,#ffe2d2);padding:14px;margin:14px 0;border-radius:3px}
+.voucher-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.voucher-title b{font-size:16px}
+.voucher-title a{font-size:11px;color:#333;text-decoration:none;white-space:nowrap}
+.voucher-coupons{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.voucher-coupons>div{background:#fff;border:1px dashed #f1bda3;padding:10px;border-radius:3px;min-height:55px;display:flex;flex-direction:column;justify-content:center}
+.voucher-coupons>div b{color:#2196b5;font-size:14px}
+.voucher-coupons>div span{font-size:10px;color:#777;margin-top:4px}
+.voucher-coupons button{background:linear-gradient(100deg,#ff9b00,#f22d88);color:#fff;border:0;border-radius:4px;padding:10px;font-size:11px;font-weight:700}
+.mobile-bottom-nav{display:none}
+@media(max-width:600px){
+ body{padding-bottom:68px;background:#f5f5f5}
+ .wide{padding-left:12px;padding-right:12px}
+ .topline{display:none}
+ .header{position:sticky;top:0;z-index:50;background:#fff;padding:9px 12px;box-shadow:0 1px 5px #00000012}
+ .header .logo{font-size:25px;min-width:64px;flex:0 0 auto}
+ .header .search{order:initial;flex:1;height:40px;min-width:0;outline:1px solid #f85606;border-radius:4px}
+ .header .search input{font-size:13px;padding:0 9px;min-width:0}
+ .header .search button{width:54px;font-size:14px;background:#f85606;color:#fff;border-radius:0 4px 4px 0}
+ .header nav{display:none}
+ .categorybar{display:none}
+ .market-hero{margin:0 -12px}
+ .hero-slider{height:220px;min-height:220px;border-radius:0;padding:20px 18px}
+ .quick-links{margin:10px 0 14px}
+ .quick-links a{min-height:54px}
+ .benefit-strip{margin:0 -12px 12px;border-radius:0;padding:11px 3px;font-size:10px}
+ .benefit-strip span{white-space:nowrap}
+ .voucher-strip{margin:12px -12px;padding:13px 12px;border-radius:0}
+ .voucher-title b{font-size:15px}
+ .voucher-coupons{grid-template-columns:1fr 1fr auto;gap:5px}
+ .voucher-coupons>div{padding:7px;min-height:52px}
+ .voucher-coupons>div b{font-size:12px}
+ .voucher-coupons>div span{font-size:9px}
+ .voucher-coupons button{padding:9px 8px;font-size:10px;white-space:nowrap}
+ .campaign-banners{margin:12px -12px 8px;gap:0}
+ .campaign{border-radius:0;min-height:130px}
+ .deal-section{margin:0 -12px 12px;padding:0 12px 12px}
+ .deal-head{margin:0 -12px 10px;padding:13px 12px}
+ .deal-head h2{font-size:19px}
+ .deal-head>a{font-size:10px}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+ .product{border:0;border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 1px 3px #0000000d}
+ .productart{height:auto!important;aspect-ratio:1/1!important;min-height:0}
+ .productart img{padding:8px!important;object-fit:contain!important}
+ .productart .tag{top:5px;left:5px;padding:3px 4px;font-size:7px}
+ .wish{top:4px;right:4px;width:23px;height:23px;font-size:15px}
+ .productbody{padding:7px 7px 9px}
+ .productbody h3{font-size:10px;line-height:1.3;min-height:26px;margin:5px 0}
+ .rating{font-size:8px}
+ .rating small{font-size:7px}
+ .price-line{display:block}
+ .price{font-size:12px}
+ .old{font-size:8px;margin-left:3px}
+ .discount{font-size:8px;padding:3px 4px;margin-top:3px}
+ .productbody>button{font-size:9px;padding:6px 2px;margin-top:6px}
+ .home-categories{margin:12px -12px 0;padding:12px}
+ .catalog-section,.all-products{margin:12px -12px 0;padding:12px}
+ .sectionhead{margin:8px 0 10px}
+ .sectionhead h2,.home-categories .sectionhead h2,.catalog-section .sectionhead h2,.all-products .sectionhead h2{font-size:18px}
+ .mobile-bottom-nav{position:fixed;z-index:100;left:0;right:0;bottom:0;height:62px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #e8e8e8;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 9px #0000000a}
+ .mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#777;text-decoration:none}
+ .mobile-bottom-nav a span{font-size:22px;line-height:1.1}
+ .mobile-bottom-nav a small{font-size:9px}
+ .mobile-bottom-nav a.active{color:#f85606}
+ .cart{margin-bottom:14px}
+}
+@media(max-width:380px){
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px}
+ .productbody{padding:6px}
+ .productbody h3{font-size:9px}
+ .price{font-size:11px}
+ .voucher-title b{font-size:13px}
+ .voucher-coupons button{font-size:9px;padding:8px 6px}
+}
