@@ -21,13 +21,13 @@
   document.body.appendChild(box);
   document.querySelectorAll('[data-account-open]').forEach(b=>b.addEventListener('click',open));
   box.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
-  document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));save({name:d.name.trim(),email:d.email.trim().toLowerCase(),role:d.role});close();if(d.role==='seller')location.href='/seller'});
-  document.getElementById('sellerAccountAction').addEventListener('click',()=>{const a=read();if(a){save({...a,role:'seller'});location.href='/seller'}else{document.querySelector('#accountForm [name=role]').value='seller';open()}});
+  document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));save({name:d.name.trim(),email:d.email.trim().toLowerCase(),role:d.role});close();if(d.role==='seller')location.href=(location.pathname==='/seller/services'?'/seller/services':'/seller/products')});
+  document.getElementById('sellerAccountAction').addEventListener('click',()=>{const a=read();if(a){save({...a,role:'seller'});location.href='/seller/products'}else{document.querySelector('#accountForm [name=role]').value='seller';open()}});
   document.getElementById('signout').addEventListener('click',()=>{localStorage.removeItem(key);sync();close()});
   const a=read();if(a)document.getElementById('signout').hidden=false;
   sync();
-  if(location.pathname==='/seller' && (!a||a.role!=='seller')){document.getElementById('sellerGate').hidden=false;document.getElementById('sellerWorkspace').hidden=true}
-  if(location.pathname==='/seller' && a&&a.role==='seller'){document.getElementById('sellerGate').hidden=true;document.getElementById('sellerWorkspace').hidden=false}
+  if(location.pathname.startsWith('/seller') && (!a||a.role!=='seller')){document.getElementById('sellerGate').hidden=false;document.getElementById('sellerWorkspace').hidden=true}
+  if(location.pathname.startsWith('/seller') && a&&a.role==='seller'){document.getElementById('sellerGate').hidden=true;document.getElementById('sellerWorkspace').hidden=false}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  window.leeryAccount={open,read};
