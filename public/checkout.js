@@ -1,5 +1,6 @@
 const money=n=>'Rs. '+Number(n).toLocaleString('en-PK');let items=[];try{items=JSON.parse(sessionStorage.getItem('leery_checkout_cart')||'[]')}catch(e){items=[]}
-const list=document.getElementById('checkoutItems');const total=items.reduce((s,x)=>s+Number(x.price)*Number(x.qty),0);
+const list=document.getElementById('checkoutItems');
+let signedIn=false;fetch('/api/auth/me').then(r=>{signedIn=r.ok;if(!signedIn){document.getElementById('checkoutMessage').textContent='Please sign in before placing an order.';document.getElementById('placeOrder').textContent='Sign in to continue';document.getElementById('placeOrder').onclick=()=>document.querySelector('[data-account-open]')?.click()}}).catch(()=>{});const total=items.reduce((s,x)=>s+Number(x.price)*Number(x.qty),0);
 if(!items.length){list.textContent='Your cart is empty.';document.getElementById('placeOrder').disabled=true;document.getElementById('checkoutMessage').textContent='Return to the store and add products first.'}
 else{list.innerHTML=items.map(x=>'<div class="cartrow"><span>'+String(x.name).replace(/[<>]/g,'')+' × '+Number(x.qty)+'</span><b>'+money(Number(x.price)*Number(x.qty))+'</b></div>').join('');}
 document.getElementById('checkoutTotal').textContent=money(total);
