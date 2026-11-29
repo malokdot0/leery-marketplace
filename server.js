@@ -1,5 +1,8 @@
 const express = require('express');
 const path = require('path');
+const { Pool } = require('pg');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const app = express();
 app.use(express.json({limit:'1mb'}));
 app.use(express.static(path.join(__dirname,'public')));
@@ -45,15 +48,42 @@ const services = [
 ];
 let orders=[];
 let serviceRequests=[];
-app.get('/api/health',(req,res)=>res.json({ok:true,brand:'Leery',mode:'DEMO'}));
-app.get('/api/products',(req,res)=>res.json(products));
-app.get('/api/services',(req,res)=>res.json(services));
-app.get('/api/service-inquiries',(req,res)=>res.json(serviceRequests));
-app.post('/api/service-inquiries',(req,res)=>{const {serviceId,customerName,contact,brief}=req.body||{};const service=services.find(x=>Number(x.id)===Number(serviceId));if(!service)return res.status(404).json({error:'Service not found'});if(!customerName||!contact||!brief)return res.status(400).json({error:'Complete all enquiry fields'});const inquiry={id:'LQ'+Date.now().toString().slice(-7),serviceId:service.id,serviceTitle:service.title,customerName:String(customerName).slice(0,80),contact:String(contact).slice(0,120),brief:String(brief).slice(0,1000),status:'Demo enquiry received',createdAt:new Date().toISOString()};serviceRequests.unshift(inquiry);res.status(201).json(inquiry)});
-app.get('/api/orders',(req,res)=>res.json(orders));
-app.post('/api/orders',(req,res)=>{const {items}=req.body||{};if(!Array.isArray(items)||!items.length)return res.status(400).json({error:'Cart is empty'});const order={id:'LY'+Date.now().toString().slice(-8),items,total:items.reduce((s,x)=>s+Number(x.price)*Number(x.qty),0),status:'Demo order received',createdAt:new Date().toISOString()};orders.unshift(order);res.status(201).json(order)});
-app.post('/api/seller/products',(req,res)=>{const {name,category,price,stock}=req.body||{};if(!name||!category||!Number.isFinite(Number(price))||Number(price)<=0)return res.status(400).json({message:'Enter a valid product name, category and price.'});const p={id:Date.now(),name:String(name).slice(0,100),category:String(category).slice(0,60),price:Number(price),oldPrice:Number(price),discount:0,emoji:'📦',tag:'Seller demo',stock:Number(stock)||0};products.unshift(p);res.status(201).json({message:'Demo product added to the storefront for this running session.',product:p})});
-app.post('/api/seller/services',(req,res)=>{const {title,category,price,provider}=req.body||{};if(!title||!category||!Number.isFinite(Number(price))||Number(price)<=0)return res.status(400).json({message:'Enter a valid service title, category and starting price.'});const s={id:Date.now(),title:String(title).slice(0,120),category:String(category).slice(0,60),price:Number(price),provider:String(provider||'New Leery Provider').slice(0,80),rating:0,emoji:'✨'};services.unshift(s);res.status(201).json({message:'Demo service added to Leery Services for this running session.',service:s})});
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false, max: 5 });
+const cookieName='leery_session';
+function parseCookies(req){return Object.fromEntries((req.headers.cookie||'').split(';').map(v=>v.trim()).filter(Boolean).map(v=>{const i=v.indexOf('=');return [v.slice(0,i),decodeURIComponent(v.slice(i+1))]}))}
+function setSession(res,user){const token=jwt.sign({id:user.id,email:user.email,role:user.role,name:user.name},process.env.JWT_SECRET,{expiresIn:'7d'});res.cookie(cookieName,token,{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:7*24*60*60*1000})}
+function auth(req,res,next){try{const token=parseCookies(req)[cookieName];if(!token) return res.status(401).json({error:'Sign in to continue'});req.user=jwt.verify(token,process.env.JWT_SECRET);next()}catch(e){return res.status(401).json({error:'Your session expired. Please sign in again.'})}}
+function sellerOnly(req,res,next){if(!req.user||req.user.role!=='seller')return res.status(403).json({error:'A seller account is required'});next()}
+async function initDb(){
+ if(!process.env.DATABASE_URL||!process.env.JWT_SECRET)throw new Error('DATABASE_URL and JWT_SECRET must be configured');
+ await pool.query(`
+ CREATE TABLE IF NOT EXISTS users(id BIGSERIAL PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('buyer','seller')),created_at TIMESTAMPTZ DEFAULT NOW());
+ CREATE TABLE IF NOT EXISTS catalog_products(id BIGINT PRIMARY KEY,data JSONB NOT NULL,seller_id BIGINT REFERENCES users(id));
+ CREATE TABLE IF NOT EXISTS catalog_services(id BIGINT PRIMARY KEY,data JSONB NOT NULL,seller_id BIGINT REFERENCES users(id));
+ CREATE TABLE IF NOT EXISTS orders(order_id TEXT PRIMARY KEY,user_id BIGINT NOT NULL REFERENCES users(id),items JSONB NOT NULL,total NUMERIC(12,2) NOT NULL,status TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT NOW());
+ CREATE TABLE IF NOT EXISTS service_inquiries(id TEXT PRIMARY KEY,user_id BIGINT NOT NULL REFERENCES users(id),service_id BIGINT NOT NULL,service_title TEXT NOT NULL,customer_name TEXT NOT NULL,contact TEXT NOT NULL,brief TEXT NOT NULL,status TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT NOW());
+ `);
+ for(const p of products)await pool.query('INSERT INTO catalog_products(id,data) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',[p.id,p]);
+ for(const s of services)await pool.query('INSERT INTO catalog_services(id,data) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',[s.id,s]);
+}
+async function listProducts(){const r=await pool.query('SELECT id,data FROM catalog_products ORDER BY id DESC');return r.rows.map(x=>({...x.data,id:Number(x.id)}))}
+async function listServices(){const r=await pool.query('SELECT id,data FROM catalog_services ORDER BY id DESC');return r.rows.map(x=>({...x.data,id:Number(x.id)}))}
+
+
+app.get('/api/health',async(req,res)=>{try{await pool.query('SELECT 1');res.json({ok:true,brand:'Leery',mode:'database',database:true})}catch(e){res.status(503).json({ok:false,database:false})}});
+app.post('/api/auth/register',async(req,res)=>{try{const {name,email,password,role='buyer'}=req.body||{};if(!name||!email||!password||String(password).length<10||!['buyer','seller'].includes(role))return res.status(400).json({error:'Enter your name, valid email, password (at least 10 characters) and account type'});const hash=await bcrypt.hash(String(password),12);const r=await pool.query('INSERT INTO users(name,email,password_hash,role) VALUES($1,$2,$3,$4) RETURNING id,name,email,role',[String(name).trim().slice(0,60),String(email).trim().toLowerCase(),hash,role]);setSession(res,r.rows[0]);res.status(201).json({user:r.rows[0]})}catch(e){res.status(e.code==='23505'?409:500).json({error:e.code==='23505'?'An account with this email already exists':'Could not create account'})}});
+app.post('/api/auth/login',async(req,res)=>{try{const {email,password}=req.body||{};const r=await pool.query('SELECT id,name,email,role,password_hash FROM users WHERE email=$1',[String(email||'').trim().toLowerCase()]);if(!r.rowCount||!await bcrypt.compare(String(password||''),r.rows[0].password_hash))return res.status(401).json({error:'Email or password is incorrect'});const u=r.rows[0];setSession(res,u);res.json({user:{id:u.id,name:u.name,email:u.email,role:u.role}})}catch(e){res.status(500).json({error:'Could not sign in'})}});
+app.get('/api/auth/me',auth,(req,res)=>res.json({user:req.user}));
+app.post('/api/auth/logout',(req,res)=>{res.clearCookie(cookieName,{httpOnly:true,secure:true,sameSite:'lax',path:'/'});res.json({ok:true})});
+app.get('/api/products',async(req,res)=>{try{res.json(await listProducts())}catch(e){res.status(503).json({error:'Catalogue temporarily unavailable'})}});
+app.get('/api/services',async(req,res)=>{try{res.json(await listServices())}catch(e){res.status(503).json({error:'Services temporarily unavailable'})}});
+app.get('/api/service-inquiries',auth,sellerOnly,async(req,res)=>{try{const r=await pool.query('SELECT i.id,i.service_id AS "serviceId",i.service_title AS "serviceTitle",i.customer_name AS "customerName",i.contact,i.brief,i.status,i.created_at AS "createdAt" FROM service_inquiries i ORDER BY created_at DESC');res.json(r.rows)}catch(e){res.status(500).json({error:'Could not load enquiries'})}});
+app.post('/api/service-inquiries',auth,async(req,res)=>{try{const {serviceId,customerName,contact,brief}=req.body||{};const service=(await listServices()).find(x=>Number(x.id)===Number(serviceId));if(!service)return res.status(404).json({error:'Service not found'});if(!customerName||!contact||!brief)return res.status(400).json({error:'Complete all enquiry fields'});const id='LQ'+Date.now().toString().slice(-7);const r=await pool.query('INSERT INTO service_inquiries(id,user_id,service_id,service_title,customer_name,contact,brief,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,status,created_at AS "createdAt"',[id,req.user.id,service.id,service.title,String(customerName).slice(0,80),String(contact).slice(0,120),String(brief).slice(0,1000),'New enquiry']);res.status(201).json(r.rows[0])}catch(e){res.status(500).json({error:'Could not save enquiry'})}});
+app.get('/api/orders',auth,sellerOnly,async(req,res)=>{try{const r=await pool.query('SELECT order_id AS id,items,total,status,created_at AS "createdAt" FROM orders ORDER BY created_at DESC');res.json(r.rows)}catch(e){res.status(500).json({error:'Could not load orders'})}});
+app.post('/api/orders',auth,async(req,res)=>{try{const {items}=req.body||{};if(!Array.isArray(items)||!items.length)return res.status(400).json({error:'Cart is empty'});const catalog=await listProducts();const clean=items.map(x=>{const p=catalog.find(y=>Number(y.id)===Number(x.id));const qty=Math.max(1,Math.min(99,Math.floor(Number(x.qty)||1)));if(!p)throw new Error('A product in your cart is no longer available');return {id:p.id,name:p.name,price:Number(p.price),qty}});const total=clean.reduce((s,x)=>s+x.price*x.qty,0);const id='LY'+Date.now().toString().slice(-8);await pool.query('INSERT INTO orders(order_id,user_id,items,total,status) VALUES($1,$2,$3,$4,$5)',[id,req.user.id,clean,total,'Demo order · payment not collected']);res.status(201).json({id,items:clean,total,status:'Demo order recorded'})}catch(e){res.status(400).json({error:e.message||'Could not place order'})}});
+app.post('/api/seller/products',auth,sellerOnly,async(req,res)=>{try{const {name,category,price,stock}=req.body||{};if(!name||!category||!Number.isFinite(Number(price))||Number(price)<=0)return res.status(400).json({message:'Enter a valid product name, category and price.'});const r=await pool.query('INSERT INTO catalog_products(id,data,seller_id) VALUES((SELECT COALESCE(MAX(id),1000)+1 FROM catalog_products),$1,$2) RETURNING id',[{name:String(name).slice(0,100),category:String(category).slice(0,60),price:Number(price),oldPrice:Number(price),discount:0,emoji:'📦',tag:'Seller listing',stock:Number(stock)||0},req.user.id]);const p={id:Number(r.rows[0].id),name,category,price:Number(price),oldPrice:Number(price),discount:0,emoji:'📦',tag:'Seller listing',stock:Number(stock)||0};await pool.query('UPDATE catalog_products SET data=$1 WHERE id=$2',[p,p.id]);res.status(201).json({message:'Product saved to the shared catalogue.',product:p})}catch(e){res.status(500).json({message:'Could not save product'})}});
+app.post('/api/seller/services',auth,sellerOnly,async(req,res)=>{try{const {title,category,price,provider}=req.body||{};if(!title||!category||!Number.isFinite(Number(price))||Number(price)<=0)return res.status(400).json({message:'Enter a valid service title, category and starting price.'});const r=await pool.query('INSERT INTO catalog_services(id,data,seller_id) VALUES((SELECT COALESCE(MAX(id),1000)+1 FROM catalog_services),$1,$2) RETURNING id',[{title:String(title).slice(0,120),category:String(category).slice(0,60),price:Number(price),provider:String(provider||req.user.name).slice(0,80),rating:0,emoji:'✨'},req.user.id]);const item={id:Number(r.rows[0].id),title,category,price:Number(price),provider:String(provider||req.user.name),rating:0,emoji:'✨'};await pool.query('UPDATE catalog_services SET data=$1 WHERE id=$2',[item,item.id]);res.status(201).json({message:'Service saved to the shared services marketplace.',service:item})}catch(e){res.status(500).json({message:'Could not save service'})}});
 app.get('/product/:id',(req,res)=>res.sendFile(path.join(__dirname,'public','product.html')));
 app.get('/checkout',(req,res)=>res.sendFile(path.join(__dirname,'public','checkout.html')));
 app.get('/services',(req,res)=>res.sendFile(path.join(__dirname,'public','services.html')));
@@ -62,4 +92,4 @@ app.get('/seller',(req,res)=>res.sendFile(path.join(__dirname,'public','seller.h
 app.get('/seller/products',(req,res)=>res.sendFile(path.join(__dirname,'public','seller-products.html')));
 app.get('/seller/services',(req,res)=>res.sendFile(path.join(__dirname,'public','seller-services.html')));
 app.get('/seller-center',(req,res)=>res.redirect('/seller'));
-const port=process.env.PORT||3000;app.listen(port,'0.0.0.0',()=>console.log('Leery running on '+port));
+const port=process.env.PORT||3000;initDb().then(()=>app.listen(port,'0.0.0.0',()=>console.log('Leery database ready on '+port))).catch(e=>{console.error('Database startup failed',e.message);process.exit(1)});
