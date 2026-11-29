@@ -31,6 +31,10 @@ const products = [
 {id:22,name:'Compact Air Fryer 4L',category:'Home & Living',price:14999,oldPrice:17999,discount:17,emoji:'🍟',image:'https://images.unsplash.com/photo-1648132616795-2b39e7a1c1aa?w=640&q=85',tag:'Kitchen deal',rating:4.6,sold:128},
 {id:23,name:'Everyday Laptop Backpack',category:'Fashion',price:2499,oldPrice:3499,discount:29,emoji:'🎒',image:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=640&q=85',tag:'Work & travel',rating:4.7,sold:835},
 {id:24,name:'Yoga & Fitness Mat',category:'Sports',price:1799,oldPrice:2499,discount:28,emoji:'🧘',image:'https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=640&q=85',tag:'Active life',rating:4.6,sold:302}
+{id:25,name:'Everyday Pantry Essentials Bundle',category:'Groceries & Pets',price:2199,oldPrice:2899,discount:24,emoji:'🛒',image:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=640&q=85',tag:'Demo listing',rating:4.7,sold:184},
+{id:26,name:'Premium Cat Care Food Pack',category:'Groceries & Pets',price:1599,oldPrice:1999,discount:20,emoji:'🐾',image:'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=640&q=85',tag:'Demo listing',rating:4.8,sold:96},
+{id:27,name:'Compact Baby Stroller',category:'Mother & Baby',price:12999,oldPrice:15999,discount:19,emoji:'👶',image:'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=640&q=85',tag:'Demo listing',rating:4.6,sold:72},
+{id:28,name:'Universal Car Phone Holder',category:'Automotive & Motorbike',price:899,oldPrice:1299,discount:31,emoji:'🚗',image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=640&q=85',tag:'Demo listing',rating:4.5,sold:213}
 ];
 const services = [
 {id:1,title:'Professional Logo & Brand Design',provider:'PixelCraft Studio',category:'Design',price:3500,rating:4.9,emoji:'🎨'},
