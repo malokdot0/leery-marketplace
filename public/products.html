@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f85606">
+<title>All Products | Leery Pakistan</title>
+<meta name="description" content="Explore products across electronics, fashion, home, beauty, groceries and more on Leery Pakistan. Filter and sort the catalogue.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topline"><div class="wide topinner"><span>Everyday shopping, made easier</span><div><a href="/seller">Sell on Leery</a><a href="/services">Leery Services</a><a href="/">Home</a><a href="#" data-account-open><span data-account-label>Login / Sign Up</span></a></div></div></div>
+<header class="header"><a class="logo" href="/">leery<span>.</span></a><form class="search" id="catalogSearch"><input id="catalogQuery" type="search" placeholder="Search products, brands and categories" aria-label="Search products"><button type="submit">Search</button></form><nav><a href="/" >Home</a><a href="/#cart" class="catalog-cart">Cart <b id="catalogCartCount">0</b></a><a href="#" data-account-open><span data-account-label>Login / Sign Up</span></a></nav></header>
+<div class="wide categorybar"><a href="/">Home</a><a href="/products" class="active">All Products</a><a href="/#deals">Flash Sale</a><a href="/services">Services</a><a href="/seller">Seller Center</a><span>Prices in PKR</span></div>
+<main class="wide catalog-page">
+<div class="catalog-breadcrumb"><a href="/">Home</a> › All Products</div>
+<section class="catalog-banner"><div><span>LEERY MARKETPLACE</span><h1>Discover products<br><em>for every day.</em></h1><p>Browse the catalogue, narrow your search and find the right item.</p></div><div class="catalog-banner-art" aria-hidden="true">🛍️</div></section>
+<div class="catalog-heading"><div><p class="eyebrow">THE LEERY COLLECTION</p><h2>All Products</h2><p id="catalogSummary">Loading catalogue…</p></div><a class="catalog-clear" href="/products">Clear filters</a></div>
+<div class="catalog-layout">
+<aside class="catalog-filters">
+<div class="filter-title"><b>Filter products</b><button type="button" id="clearFilters">Reset</button></div>
+<label>Search<input id="filterSearch" type="search" placeholder="What are you looking for?"></label>
+<label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+<label>Maximum price (PKR)<input id="maxPrice" type="number" min="0" step="100" placeholder="No maximum"></label>
+<label class="check-filter"><input id="discountFilter" type="checkbox"> Discounted items only</label>
+<div class="filter-note">Catalogue prices are sample PKR listings. Availability and delivery are not yet connected.</div>
+</aside>
+<section class="catalog-results">
+<div class="catalog-toolbar"><div class="catalog-chips" id="categoryChips"><button class="selected" data-cat="">All</button><button data-cat="Electronics">Electronics</button><button data-cat="Fashion">Fashion</button><button data-cat="Home">Home</button><button data-cat="Beauty">Beauty</button><button data-cat="Groceries">Groceries</button></div><label class="sort-control">Sort by <select id="sortProducts"><option value="recommended">Recommended</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="discount">Biggest Discount</option><option value="name">Name: A to Z</option></select></label></div>
+<div id="catalogGrid" class="products catalog-grid" aria-live="polite"><p>Loading products…</p></div>
+<div class="catalog-empty" id="catalogEmpty" hidden><b>No products found</b><p>Try another keyword or remove a filter.</p><button class="primary" id="emptyReset">Show all products</button></div>
+<div class="catalog-load"><span id="showingCount"></span><button id="loadMore" type="button">Load more products</button></div>
+</section></div>
+<section class="catalog-help"><div><b>Looking for something specific?</b><p>Search by product name or browse a category to narrow down the catalogue.</p></div><a href="/">Back to Leery home ›</a></section>
+</main>
+<footer><div class="wide footer-columns"><div class="footer-brand"><b class="logo">leery<span>.</span></b><p>Everyday shopping, made easier.</p><small>Independent marketplace demo for Pakistan.</small></div><div><b>Customer Care</b><a href="/">Home</a><a href="/products">All Products</a><a href="/services">Services</a></div><div><b>Sell with Leery</b><a href="/seller">Seller Center</a><a href="/seller/products">List a product</a><a href="/seller/services">List a service</a></div><div><b>Shopping information</b><p>Sample listings only. No live payments, shipping or returns.</p></div></div><div class="wide footer-bottom"><span>Payment options planned for launch</span><span>© 2026 Leery. All rights reserved.</span></div></footer>
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation"><a href="/"><span>⌂</span><small>Home</small></a><a href="/products" class="active"><span>▦</span><small>Products</small></a><a href="/services"><span>✦</span><small>Services</small></a><a href="/#cart"><span>🛒</span><small>Cart</small></a><a href="#" data-account-open><span>♙</span><small>Account</small></a></nav>
+<script src="/products.js"></script><script src="/account.js"></script>
+</body></html>
