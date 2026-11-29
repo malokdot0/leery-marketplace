@@ -534,3 +534,97 @@ footer{margin-top:35px;padding:28px 0 0;background:#fff;border-top:1px solid #e5
 @media(max-width:900px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-layout{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:700px){.catalog-layout{grid-template-columns:1fr}.catalog-filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.filter-title,.filter-note{grid-column:1/-1}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-product .productart{height:140px}.catalog-toolbar{align-items:flex-start}.catalog-chips{width:100%}.sort-control{margin-left:auto}.catalog-banner{min-height:150px;padding:22px}.catalog-banner-art{font-size:72px;margin-right:2%}.catalog-heading{margin-top:22px}.catalog-help{align-items:flex-start;gap:12px;flex-direction:column}}
 @media(max-width:420px){.catalog-filters{grid-template-columns:1fr}.catalog-banner-art{font-size:58px}.catalog-banner h1{font-size:28px}.catalog-chips button{padding:7px 8px}.catalog-grid{gap:8px}.catalog-product .productart{height:125px}.catalog-product .productbody{padding:8px}.catalog-product .price{font-size:14px}}
+
+
+/* Leery visual refinement: tighter spacing, softer corners, and review components */
+:root{--card-radius:12px}
+.product,.gig-card,.category-grid a,.sidecats,.deal-section,.campaign,.catalog-banner,.catalog-filters,.catalog-help,.catalog-results,.catalog-heading,.catalog-empty,.product-detail,.detail-main-image,.detail-info,.detail-description,.sellerhero,.seller-nav,.panel,.cart,.promo-tile,.hero-slider,.account-dialog,.service-summary,.service-enquiry,.customer-reviews,.product-more{border-radius:12px!important}
+.product{overflow:hidden;border:1px solid #ededed}
+.productart{overflow:hidden}
+.productbody{padding:10px}
+.catalog-grid,.products{gap:8px}
+.market-hero{gap:10px;margin-top:5px}
+.hero-slider{transition:background .45s ease;min-height:320px}
+.hero-arrows{display:flex;gap:8px;position:absolute;right:18px;bottom:18px;z-index:4}
+.hero-arrows button{width:34px;height:34px;border:1px solid #ffffff80;border-radius:50%;background:#ffffff25;color:#fff;font-size:23px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.hero-arrows button:hover{background:#ffffff45}
+.slider-dots i{display:inline-block;cursor:pointer;transition:width .2s,background .2s}
+.slider-dots i.active{width:22px;border-radius:10px;background:#fff}
+.sectionhead{margin:20px 0 10px}
+.service-strip{margin:10px 0 18px;gap:8px}
+.quick-links{margin:10px 0 14px;gap:8px}
+.home-categories{margin-top:8px}
+.category-grid{gap:8px}
+.category-grid a{padding:13px 5px}
+.deal-section{margin-top:18px;padding:13px}
+.deal-head{margin:-13px -13px 10px;padding:12px 13px;border-radius:12px 12px 0 0}
+.daily-choice,.catalog-section,.all-products{margin:12px 0;padding:12px}
+.campaign-banners{gap:8px;margin:14px 0}
+.campaign{border-radius:12px;overflow:hidden}
+.product-detail{gap:16px;padding:16px}
+.detail-main-image{overflow:hidden}
+.detail-description,.product-more{margin-top:12px;padding:16px}
+.product-more .products{gap:8px}
+.related-card{min-width:0}
+.related-open{display:block;color:inherit;text-decoration:none}
+.related-card .productart{height:155px}
+.related-card .productbody h3{min-height:35px}
+.stars{color:#f5a000;letter-spacing:1px;white-space:nowrap}
+.star-empty{color:#ddd}
+.rating .stars{font-size:11px}
+.rating small{font-size:10px;color:#888}
+.rating b{font-size:10px;color:#555}
+.customer-reviews{margin-top:12px;background:#fff;border:1px solid #ededed;padding:18px}
+.reviews-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.reviews-heading h2{font-size:20px;margin:3px 0 0}
+.reviews-heading>a{font-size:11px;color:var(--orange);text-decoration:none}
+.reviews-note{font-size:10px;color:#999}
+.review-summary{padding:14px;background:#fffaf6;border:1px solid #ffeadf;border-radius:10px;margin-bottom:12px}
+.review-average{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-average strong{font-size:32px;color:#222}
+.review-average .stars{font-size:18px}
+.review-average>span:last-child{font-size:11px;color:#888}
+.review-empty-summary{display:flex;flex-direction:column;gap:4px}
+.review-empty-summary b{font-size:14px}
+.review-empty-summary span{font-size:11px;color:#888}
+.review-list{display:grid;gap:0}
+.review-item{padding:14px 2px;border-bottom:1px solid #eee}
+.review-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}
+.review-top b{font-size:12px}
+.review-top time{font-size:10px;color:#999}
+.review-item h3{font-size:13px;margin:5px 0}
+.review-item p{font-size:12px;line-height:1.6;color:#555;margin:0}
+.no-reviews{padding:15px 4px;color:#888;font-size:12px}
+.review-form{margin-top:16px;padding:16px;background:#fafafa;border-radius:10px}
+.review-form h3{font-size:16px;margin:0 0 5px}
+.review-form>p{font-size:11px;color:#888;margin:0 0 12px}
+.review-form label{display:block;font-size:11px;color:#555;margin:11px 0}
+.review-form input,.review-form select,.review-form textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #ddd;border-radius:8px;background:#fff;font:inherit}
+.review-form textarea{resize:vertical}
+.review-form button:disabled{opacity:.6;cursor:wait}
+.review-message{font-size:11px;color:#555;margin-top:10px}
+.detail-rating{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.detail-rating .stars{font-size:14px}
+.detail-rating b{color:#444;font-size:12px}
+.detail-rating span{font-size:11px;color:#888}
+.catalog-toolbar,.catalog-filters,.catalog-help{border-radius:12px}
+.catalog-chips button,.catalog-load button,.catalog-filters input,.catalog-filters select{border-radius:8px}
+@media(max-width:700px){
+ .hero-slider{min-height:220px;border-radius:0!important}
+ .hero-arrows{right:12px;bottom:10px}
+ .hero-arrows button{width:29px;height:29px;font-size:19px}
+ .slider-dots{margin-top:15px}
+ .sectionhead{margin:14px 0 9px}
+ .category-grid{gap:7px}
+ .category-grid a{border-radius:10px!important;padding:10px 4px}
+ .deal-section{margin:12px 0;padding:10px;border-radius:12px!important}
+ .deal-head{margin:-10px -10px 9px;padding:11px 10px}
+ .product{border-radius:10px!important}
+ .productbody{padding:8px}
+ .product-detail{border-radius:0!important}
+ .customer-reviews,.product-more{margin:10px 0;padding:13px;border-radius:12px!important}
+ .reviews-heading{align-items:flex-start;flex-direction:column}
+ .review-form{padding:12px}
+ .related-card .productart{height:auto;aspect-ratio:1/1}
+ .catalog-grid{gap:8px}
+}
