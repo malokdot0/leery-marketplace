@@ -20,7 +20,7 @@ async function loadCatalogue(){
 }
 function applyFilters(){
  const term=$('filterSearch').value.trim().toLowerCase(),cat=$('categoryFilter').value,max=Number($('maxPrice').value),discount=$('discountFilter').checked;
- filtered=catalogue.filter(p=>(!term||(p.name+' '+p.category).toLowerCase().includes(term))&&(!cat||p.category===cat)&&(!max||Number(p.price)<=max)&&(!discount||Number(p.discount)>0));
+ filtered=catalogue.filter(p=>(!term||(p.name+' '+p.category).toLowerCase().includes(term))&&(!cat||p.category===cat||p.category.toLowerCase().includes(cat.toLowerCase()))&&(!max||Number(p.price)<=max)&&(!discount||Number(p.discount)>0));
  const sort=$('sortProducts').value;
  if(sort==='price-asc')filtered.sort((a,b)=>a.price-b.price);
  if(sort==='price-desc')filtered.sort((a,b)=>b.price-a.price);
@@ -34,19 +34,19 @@ function applyFilters(){
 }
 function card(p){
  const img=esc(p.image||'');const emoji=esc(p.emoji||'📦');
- return '<article class="product catalog-product" tabindex="0" role="link" aria-label="View '+esc(p.name)+'" onclick="location.href=\'/product/'+Number(p.id)+'\'" onkeydown="if(event.key===\'Enter\')location.href=\'/product/'+Number(p.id)+'\'"><div class="productart"><span class="tag">'+esc(p.tag||'Leery listing')+'</span><button class="wish" type="button" aria-label="Wishlist not yet available" onclick="event.stopPropagation();this.classList.toggle(\'wished\');this.textContent=this.classList.contains(\'wished\')?\'♥\':\'♡\'">♡</button><img src="'+img+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'image-fallback\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class=\\\'fallback-emoji\\\'>'+emoji+'</span>\')"></div><div class="productbody"><div class="rating">★ '+Number(p.rating||0).toFixed(1)+' <small>('+Number(p.sold||0).toLocaleString()+' sold · sample)</small></div><h3>'+esc(p.name)+'</h3><div class="price-line"><span class="price">'+money(p.price)+'</span><span class="old">'+money(p.oldPrice||p.price)+'</span></div><span class="discount">-'+Number(p.discount||0)+'% OFF</span><button type="button" onclick="event.stopPropagation();addToCart('+Number(p.id)+')">Add to cart</button></div></article>';
+ return '<article class="product catalog-product" tabindex="0" role="link" aria-label="View '+esc(p.name)+'" onclick="location.href=\'/product/'+Number(p.id)+'\'" onkeydown="if(event.key===\'Enter\')location.href=\'/product/'+Number(p.id)+'\'"><div class="productart"><span class="tag">'+esc(p.tag||'Leery listing')+'</span><button class="wish" type="button" aria-label="Wishlist not yet available" onclick="event.stopPropagation();this.classList.toggle(\'wished\');this.textContent=this.classList.contains(\'wished\')?\'♥\':\'♡\'">♡</button><img src="'+img+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'image-fallback\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class=\\\'fallback-emoji\\\'>'+emoji+'</span>\')"></div><div class="productbody"><div class="rating">★ '+Number(p.rating||0).toFixed(1)+' <small>('+Number(p.sold||0).toLocaleString()+' sold · sample)</small></div><h3>'+esc(p.name)+'</h3><div class="price-line"><span class="price">'+money(p.price)+'</span><span class="old">'+money(p.oldPrice||p.price)+'</span></div><span class="discount">-'+Number(p.discount||0)+'% OFF</span><button type="button" onclick="event.stopPropagation();addToCart('+Number(p.id)+',event)">Add to cart</button></div></article>';
 }
 function renderGrid(){
  const list=filtered.slice(0,visibleCount);$('catalogGrid').innerHTML=list.map(card).join('');$('catalogEmpty').hidden=filtered.length!==0;
  $('showingCount').textContent=filtered.length?'Showing '+list.length+' of '+filtered.length+' products':'';
  $('loadMore').hidden=list.length>=filtered.length;$('loadMore').textContent='Load more products';
 }
-function addToCart(id){
+function addToCart(id,ev){
  const p=catalogue.find(x=>Number(x.id)===Number(id));if(!p)return;
  const cart=JSON.parse(localStorage.getItem('leery_cart')||'[]');const row=cart.find(x=>Number(x.id)===Number(id));
  if(row)row.qty=Number(row.qty||0)+1;else cart.push({...p,qty:1});
  localStorage.setItem('leery_cart',JSON.stringify(cart));$('catalogCartCount').textContent=cart.reduce((n,x)=>n+Number(x.qty||0),0);
- const b=event.currentTarget;const old=b.textContent;b.textContent='Added ✓';setTimeout(()=>b.textContent=old,900);
+ const b=ev&&ev.currentTarget;if(b){const old=b.textContent;b.textContent='Added ✓';setTimeout(()=>b.textContent=old,900)}
 }
 function resetFilters(){$('filterSearch').value='';$('catalogQuery').value='';$('categoryFilter').value='';$('maxPrice').value='';$('discountFilter').checked=false;$('sortProducts').value='recommended';applyFilters()}
 loadCatalogue();
