@@ -44,9 +44,12 @@ const services = [
 {id:12,title:'Home Deep Cleaning Service',provider:'NeatNest Services',category:'Home services',price:4500,rating:4.7,emoji:'🧹'}
 ];
 let orders=[];
+let serviceRequests=[];
 app.get('/api/health',(req,res)=>res.json({ok:true,brand:'Leery',mode:'DEMO'}));
 app.get('/api/products',(req,res)=>res.json(products));
 app.get('/api/services',(req,res)=>res.json(services));
+app.get('/api/service-inquiries',(req,res)=>res.json(serviceRequests));
+app.post('/api/service-inquiries',(req,res)=>{const {serviceId,customerName,contact,brief}=req.body||{};const service=services.find(x=>Number(x.id)===Number(serviceId));if(!service)return res.status(404).json({error:'Service not found'});if(!customerName||!contact||!brief)return res.status(400).json({error:'Complete all enquiry fields'});const inquiry={id:'LQ'+Date.now().toString().slice(-7),serviceId:service.id,serviceTitle:service.title,customerName:String(customerName).slice(0,80),contact:String(contact).slice(0,120),brief:String(brief).slice(0,1000),status:'Demo enquiry received',createdAt:new Date().toISOString()};serviceRequests.unshift(inquiry);res.status(201).json(inquiry)});
 app.get('/api/orders',(req,res)=>res.json(orders));
 app.post('/api/orders',(req,res)=>{const {items}=req.body||{};if(!Array.isArray(items)||!items.length)return res.status(400).json({error:'Cart is empty'});const order={id:'LY'+Date.now().toString().slice(-8),items,total:items.reduce((s,x)=>s+Number(x.price)*Number(x.qty),0),status:'Demo order received',createdAt:new Date().toISOString()};orders.unshift(order);res.status(201).json(order)});
 app.post('/api/seller/products',(req,res)=>{const {name,category,price,stock}=req.body||{};if(!name||!category||!Number.isFinite(Number(price))||Number(price)<=0)return res.status(400).json({message:'Enter a valid product name, category and price.'});const p={id:Date.now(),name:String(name).slice(0,100),category:String(category).slice(0,60),price:Number(price),oldPrice:Number(price),discount:0,emoji:'📦',tag:'Seller demo',stock:Number(stock)||0};products.unshift(p);res.status(201).json({message:'Demo product added to the storefront for this running session.',product:p})});
@@ -54,6 +57,7 @@ app.post('/api/seller/services',(req,res)=>{const {title,category,price,provider
 app.get('/product/:id',(req,res)=>res.sendFile(path.join(__dirname,'public','product.html')));
 app.get('/checkout',(req,res)=>res.sendFile(path.join(__dirname,'public','checkout.html')));
 app.get('/services',(req,res)=>res.sendFile(path.join(__dirname,'public','services.html')));
+app.get('/service/:id',(req,res)=>res.sendFile(path.join(__dirname,'public','service.html')));
 app.get('/seller',(req,res)=>res.sendFile(path.join(__dirname,'public','seller.html')));
 app.get('/seller/products',(req,res)=>res.sendFile(path.join(__dirname,'public','seller-products.html')));
 app.get('/seller/services',(req,res)=>res.sendFile(path.join(__dirname,'public','seller-services.html')));
