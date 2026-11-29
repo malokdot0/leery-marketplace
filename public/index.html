@@ -10,8 +10,8 @@
 <body>
 <div class="topline">
   <div class="wide topinner">
-    <span>Save more with Leery</span>
-    <div><a href="#app">Download App</a><a href="/seller">Sell on Leery</a><a href="/services">Leery Services</a><a href="#help">Help & Support</a><a href="#" data-account-open><span data-account-label>Login / Sign Up</span></a><a href="#" aria-label="Language">اردو / EN</a></div>
+    <span>Welcome to Leery Pakistan</span>
+    <div><a href="/seller">Sell on Leery</a><a href="/services">Leery Services</a><a href="#help">Help & Support</a><a href="#" data-account-open><span data-account-label>Login / Sign Up</span></a></div>
   </div>
 </div>
 <header class="header">
@@ -26,37 +26,45 @@
 </div>
 <main class="wide">
 <section class="market-hero">
-  <div class="hero-slider">
-    <div class="hero-copy"><span class="hero-kicker">LEERY MEGA OFFERS</span><h1>Great finds.<br><em>Better everyday.</em></h1><p>Explore sample listings across tech, fashion and home. Product ratings and sales figures are illustrative demo data.</p><a class="hero-btn" href="#deals">Shop now <b>›</b></a><div class="slider-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="hero-visual"><div class="sunburst"></div><div class="hero-bag">🛍️</div><div class="hero-sticker">MEGA<br><b>DEALS</b></div><div class="hero-mini">SAVE<br><b>MORE</b></div></div>
+  <aside class="home-category-sidebar">
+    <div class="sidebar-title">CATEGORIES</div>
+    <a href="/products?category=Groceries">Groceries & Pets <span>›</span></a>
+    <a href="/products?category=Beauty">Health & Beauty <span>›</span></a>
+    <a href="/products?category=Fashion">Men's Fashion <span>›</span></a>
+    <a href="/products?category=Fashion">Women's Fashion <span>›</span></a>
+    <a href="/products?category=Mother%20%26%20Baby">Mother & Baby <span>›</span></a>
+    <a href="/products?category=Home">Home & Lifestyle <span>›</span></a>
+    <a href="/products?category=Electronics">Electronic Devices <span>›</span></a>
+    <a href="/products?category=Electronics">Electronic Accessories <span>›</span></a>
+    <a href="/products?category=Sports">Sports & Outdoor <span>›</span></a>
+    <a href="/products?category=Automotive">Automotive & Motorbike <span>›</span></a>
+    <a class="all-categories-link" href="/products">View all categories <b>›</b></a>
+  </aside>
+  <div class="hero-slider" aria-label="Featured products">
+    <div class="hero-copy"><span class="hero-kicker">DISCOVER LEERY</span><h1>Find your next<br><em>everyday favourite.</em></h1><p>Explore useful finds across tech, fashion and home.</p><a class="hero-btn" href="/products">Shop all products <b>›</b></a><div class="slider-dots"><i></i><i></i><i></i></div></div>
+    <div class="hero-visual"><div class="hero-product-stage" aria-live="off"></div></div>
     <div class="hero-arrows"><button aria-label="Previous banner">‹</button><button aria-label="Next banner">›</button></div>
   </div>
 </section>
-<section class="benefit-strip"><span>✓ Sample catalogue</span><i></i><span>PKR demo listings</span><i></i><span>No live payments or delivery</span></section>
-<section class="quick-links"><a href="#deals"><span>⚡</span>Flash Sale</a><a href="#categories"><span>▦</span>Categories</a><a href="/services"><span>✦</span>Hire a Professional</a><a href="/seller"><span>▣</span>Become a Seller</a></section>
-
-<section class="voucher-strip"><div class="voucher-title"><b>Collect Vouchers & Save More</b><a href="#deals">More vouchers ›</a></div><div class="voucher-coupons"><div><b>12% OFF</b><span>Leery voucher</span></div><div><b>Free delivery</b><span>On selected orders</span></div><button onclick="collectVoucher()">Collect All</button></div></section>
-<section id="categories" class="home-categories"><div class="sectionhead"><div><p class="eyebrow">EXPLORE THE MARKETPLACE</p><h2>Categories</h2></div></div>
-  <div class="category-grid">
-    <a href="#products" onclick="filterCategory('Groceries')"><span>🛒</span><b>Groceries & Pets</b></a>
-    <a href="#products" onclick="filterCategory('Beauty')"><span>💄</span><b>Health & Beauty</b></a>
-    <a href="#products" onclick="filterCategory('Fashion')"><span>👔</span><b>Men's Fashion</b></a>
-    <a href="#products" onclick="filterCategory('Fashion')"><span>👗</span><b>Women's Fashion</b></a>
-    <a href="#products" onclick="filterCategory('Mother & Baby')"><span>🧸</span><b>Mother & Baby</b></a>
-    <a href="#products" onclick="filterCategory('Home')"><span>🏠</span><b>Home & Lifestyle</b></a>
-    <a href="#products" onclick="filterCategory('Electronics')"><span>📱</span><b>Electronic Devices</b></a>
-    <a href="#products" onclick="filterCategory('Electronics')"><span>🎧</span><b>Electronic Accessories</b></a>
-    <a href="#products" onclick="filterCategory('Home')"><span>📺</span><b>TV & Home Appliances</b></a>
-    <a href="#products" onclick="filterCategory('Sports')"><span>⚽</span><b>Sports & Outdoor</b></a>
-    <a href="#products" onclick="filterCategory('Fashion')"><span>⌚</span><b>Watches, Bags & Jewellery</b></a>
-    <a href="#products" onclick="filterCategory('Automotive')"><span>🏍️</span><b>Automotive & Motorbike</b></a>
-  </div>
+<section class="home-category-shortcuts">
+  <a href="/products?category=Electronics"><span>📱</span><b>Electronics</b></a>
+  <a href="/products?category=Fashion"><span>👟</span><b>Fashion</b></a>
+  <a href="/products?category=Beauty"><span>🧴</span><b>Beauty</b></a>
+  <a href="/products?category=Home"><span>🏠</span><b>Home & Living</b></a>
+  <a href="/products?category=Groceries"><span>🛒</span><b>Groceries</b></a>
+  <a href="/products?category=Sports"><span>⚽</span><b>Sports</b></a>
+  <a href="/products?category=Mother%20%26%20Baby"><span>🧸</span><b>Mother & Baby</b></a>
+  <a href="/products"><span>▦</span><b>All Categories</b></a>
 </section>
-<section class="campaign-banners"><a class="campaign campaign-electronics" href="#products"><span>THE TECH EDIT</span><b>Upgrade your<br>everyday.</b><small>Explore electronics ›</small></a><a class="campaign campaign-home" href="#products"><span>HOME, MADE BETTER</span><b>Comfort in<br>every corner.</b><small>Discover home finds ›</small></a><a class="campaign campaign-style" href="#products"><span>THE STYLE EDIT</span><b>Find your<br>new look.</b><small>Shop fashion ›</small></a></section>
+<section class="campaign-banners">
+  <a class="campaign campaign-electronics" href="/products?category=Electronics" data-campaign="electronics"><div class="campaign-copy"><span>TECH & ACCESSORIES</span><b>Smart picks<br>for every day</b><small>Explore electronics ›</small></div><div class="campaign-photo"></div></a>
+  <a class="campaign campaign-home" href="/products?category=Home" data-campaign="home"><div class="campaign-copy"><span>HOME & LIVING</span><b>Make room<br>for better living</b><small>Shop home ›</small></div><div class="campaign-photo"></div></a>
+  <a class="campaign campaign-style" href="/products?category=Fashion" data-campaign="fashion"><div class="campaign-copy"><span>STYLE EDIT</span><b>Find your<br>everyday look</b><small>Explore fashion ›</small></div><div class="campaign-photo"></div></a>
+</section>
 <section class="deal-section" id="deals"><div class="deal-head"><div><span>ON SALE NOW</span><h2>Flash Sale</h2></div><a href="/products">SHOP ALL PRODUCTS&nbsp; ›</a></div><div id="dealProducts" class="products"></div></section>
 <section class="daily-choice"><div class="sectionhead"><div><p class="eyebrow">EVERYDAY VALUE</p><h2>Daily Sasti Choice</h2></div><a href="#all-products">Shop now · Free gift! ›</a></div><div id="dailyProducts" class="products"></div></section>
 <section class="catalog-section" id="featured"><div class="sectionhead"><div><p class="eyebrow">PICKED FOR YOU</p><h2>Just For You</h2></div><a href="/products">View all ›</a></div><div id="recommendedProducts" class="products"></div></section>
-<section class="service-marketplace"><div><span>LEERY SERVICES</span><h2>Need a service, not a product?</h2><p>Find designers, developers, marketers, tutors and trusted local professionals.</p></div><a href="/services">Explore services ›</a></section>
+
 <section id="all-products" class="all-products"><div class="sectionhead"><div><p class="eyebrow">MORE TO DISCOVER</p><h2>Shop all products</h2></div><a class="text-link" href="/products">Browse full catalogue ›</a></div><div id="products" class="products"></div></section>
 <section id="cart" class="cart"><div class="sectionhead"><div><p class="eyebrow">YOUR SHOPPING BAG</p><h2>Shopping cart</h2></div></div><div id="cartItems">Your cart is empty. Add something you love.</div><div class="cart-total"><span>Estimated total</span><b id="cartTotal">Rs. 0</b></div><button class="primary" onclick="checkout()">Continue to demo checkout</button><p id="orderMsg" class="muted"></p><p class="notice">Demo checkout only. No payment is collected and no real order is dispatched.</p></section>
 </main>
