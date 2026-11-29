@@ -32,7 +32,7 @@ async function loadReviews(){
 }
 async function submitReview(e){
  e.preventDefault();const form=e.currentTarget,msg=document.getElementById('reviewMessage'),button=form.querySelector('button[type=submit]');
- const payload={rating:Number(form.rating.value),title:form.reviewTitle.value.trim(),body:form.reviewBody.value.trim()};
+ const payload={rating:Number(form.elements.rating.value),title:form.elements.reviewTitle.value.trim(),body:form.elements.reviewBody.value.trim()};
  button.disabled=true;button.textContent='Submitting…';
  try{const r=await fetch('/api/products/'+id+'/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not submit review');msg.textContent='Your review has been published. Thank you for sharing your experience.';form.reset();await loadReviews();const all=await fetch('/api/products').then(x=>x.json());product=all.find(p=>Number(p.id)===id);const link=document.querySelector('.detail-rating');if(link)link.innerHTML=stars(product.rating)+' <b>'+Number(product.rating).toFixed(1)+'/5</b> <span>'+product.reviewCount+' customer reviews</span>';}catch(err){msg.textContent=err.message; if(err.message.toLowerCase().includes('sign in'))msg.textContent='Please sign in with a buyer account before submitting a review.';}finally{button.disabled=false;button.textContent='Submit review'}
 }
