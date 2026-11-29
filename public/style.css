@@ -369,7 +369,7 @@ footer{margin-top:35px;padding:28px 0 0;background:#fff;border-top:1px solid #e5
  .deal-head{margin:0 -12px 10px;padding:13px 12px}
  .deal-head h2{font-size:19px}
  .deal-head>a{font-size:10px}
- .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
  .product{border:0;border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 1px 3px #0000000d}
  .productart{height:auto!important;aspect-ratio:1/1!important;min-height:0}
  .productart img{padding:8px!important;object-fit:contain!important}
@@ -396,7 +396,7 @@ footer{margin-top:35px;padding:28px 0 0;background:#fff;border-top:1px solid #e5
  .cart{margin-bottom:14px}
 }
 @media(max-width:380px){
- .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px}
  .productbody{padding:6px}
  .productbody h3{font-size:9px}
  .price{font-size:11px}
