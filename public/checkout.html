@@ -1,8 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f85606"><title>Checkout | Leery Pakistan</title><link rel="stylesheet" href="/style.css"></head>
-<body><div class="topline"><div class="wide topinner"><span>LEERY SECURE-CHECKOUT PREVIEW</span><div><a href="/">Continue shopping</a><a href="/services">Services</a></div></div></div>
-<header class="header"><a class="logo" href="/">leery<span>.</span></a><div class="seller-title">Checkout <small>Review your order before confirmation</small></div><nav><a href="/">Back to store</a><a href="#" data-account-open><span data-account-label>Sign in / Sign up</span></a></nav></header>
-<main class="wide" style="max-width:980px;padding-top:24px;padding-bottom:50px"><div class="sectionhead"><div><p class="eyebrow">ORDER REVIEW</p><h2>Complete your demo order</h2></div></div>
-<div class="sellergrid" style="grid-template-columns:1.3fr .7fr"><section class="panel"><h2>Delivery details (preview only)</h2><label>Recipient name<input id="recipient" placeholder="Demo customer"></label><label>City<select id="city"><option>Faisalabad</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Other</option></select></label><p class="notice">This preview does not save your personal details or arrange delivery. Do not enter a real phone number or full address.</p><h2>Payment method</h2><p>Cash on Delivery — <b>demo selection only</b></p><p class="notice">No payment gateway is connected. No money will be collected.</p></section>
-<section class="panel"><h2>Your order</h2><div id="checkoutItems">Loading cart…</div><div class="cart-total"><span>Total</span><b id="checkoutTotal">Rs. 0</b></div><button class="primary" id="placeOrder">Place demo order</button><p id="checkoutMessage" class="muted"></p><a class="text-link" href="/">← Return to shopping</a></section></div></main>
-<footer><div class="wide footerinner"><b class="logo">leery<span>.</span></b><span>Demo checkout · no live payment or delivery</span></div></footer><script src="/checkout.js"></script><script src="/account.js"></script></body></html>
+<body class="checkout-page">
+<div class="topline"><div class="wide topinner"><span>LEERY · PAKISTAN MARKETPLACE</span><div><a href="/">Continue shopping</a><a href="/services">Leery Services</a><a href="/seller">Sell on Leery</a></div></div></div>
+<header class="header checkout-header"><a class="logo" href="/">leery<span>.</span></a><div class="checkout-heading"><b>Secure checkout preview</b><small>Review your items before confirming</small></div><a class="checkout-back" href="/">← Back to store</a></header>
+<main class="wide checkout-main">
+ <div class="checkout-intro"><div><p class="eyebrow">YOUR ORDER</p><h1>Checkout</h1><p>Almost there. Review your order details below.</p></div><div class="checkout-steps"><span class="done"><i>✓</i> Cart</span><b></b><span class="current"><i>2</i> Review</span><b></b><span><i>3</i> Confirmation</span></div></div>
+ <div class="checkout-layout">
+  <section class="checkout-left">
+   <div class="checkout-card"><div class="checkout-card-title"><span class="checkout-step-icon">1</span><div><h2>Delivery information</h2><p>Preview details only — no delivery is arranged.</p></div></div>
+    <div class="checkout-fields"><label>Recipient name<input id="recipient" maxlength="60" placeholder="Demo customer name"></label><label>Delivery city<select id="city"><option>Faisalabad</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Other</option></select></label></div>
+    <div class="checkout-info"><b>Demo preview</b><span>Leery is not collecting delivery addresses or phone numbers in this preview. Your details above are not saved with the order.</span></div>
+   </div>
+   <div class="checkout-card"><div class="checkout-card-title"><span class="checkout-step-icon">2</span><div><h2>Payment method</h2><p>Choose the displayed demo method.</p></div></div>
+    <div class="payment-choice"><span class="payment-radio"></span><span class="payment-icon">৳</span><span><b>Cash on Delivery</b><small>Preview selection only</small></span><em>DEMO</em></div>
+    <div class="checkout-info neutral"><b>No payment will be taken</b><span>No payment gateway is connected. This checkout does not charge money or schedule a shipment.</span></div>
+   </div>
+  </section>
+  <aside class="checkout-card checkout-summary"><div class="checkout-card-title"><div><h2>Order summary</h2><p id="itemCount">Your selected items</p></div><a href="/" class="edit-cart">Edit cart</a></div>
+   <div id="checkoutItems" class="checkout-items">Loading your cart…</div>
+   <div class="checkout-totals"><div><span>Items subtotal</span><b id="checkoutSubtotal">Rs. 0</b></div><div><span>Delivery fee</span><b class="pending-fee">Not calculated</b></div><div class="checkout-grand"><span>Estimated total</span><b id="checkoutTotal">Rs. 0</b></div></div>
+   <button class="primary checkout-submit" id="placeOrder">Confirm demo order</button>
+   <p id="checkoutMessage" class="checkout-message" aria-live="polite"></p>
+   <div class="checkout-assurance"><span>🔒</span><span><b>Transparent demo checkout</b><small>No payment collected · No delivery booked</small></span></div>
+  </aside>
+ </div>
+</main>
+<footer class="market-footer"><div class="wide footer-columns">
+ <div class="footer-brand"><a class="logo" href="/">leery<span>.</span></a><p>Everyday shopping, made easier.</p><small>An independent marketplace preview for Pakistan.</small></div>
+ <div><b>Customer Care</b><a href="/#help">Help Center</a><a href="/#help">How to Buy</a><a href="/#help">Returns & Refunds</a><a href="/#help">Contact Us</a></div>
+ <div><b>Explore Leery</b><a href="/">Home</a><a href="/products">All Products</a><a href="/services">Leery Services</a><a href="/seller">Sell on Leery</a></div>
+ <div><b>Policies & Information</b><a href="/#help">Terms & Conditions</a><a href="/#help">Privacy Policy</a><a href="/#help">Purchase Protection</a><small class="footer-note">Policies and live support are being prepared for launch.</small></div>
+</div><div class="wide footer-bottom"><span>Demo checkout · no live payment or delivery</span><span>© 2026 Leery. All rights reserved.</span></div></footer>
+<script src="/checkout.js"></script><script src="/account.js"></script></body></html>
