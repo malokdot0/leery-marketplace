@@ -1011,3 +1011,20 @@ footer{margin-top:22px}
  .daraz-price{font-size:15px}
  .daraz-card-rating{margin-top:5px}
 }
+
+
+/* Daraz-inspired compact catalogue density and image-led card proportions */
+.products{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.daraz-product-card{border:1px solid #ededed;border-radius:3px!important;box-shadow:none;min-width:0;background:#fff}
+.daraz-product-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.12);transform:translateY(-1px)}
+.daraz-product-card .productart{aspect-ratio:1/1;background:#fff}
+.daraz-product-card .productart img{padding:0;object-fit:contain}
+.daraz-product-card .productbody{padding:8px 9px 10px}
+.daraz-product-card .productbody h3{font-size:12px;line-height:1.35;font-weight:400;min-height:32px;margin:0 0 7px;color:#222}
+.daraz-product-card .daraz-price{font-size:17px;line-height:1.2;color:#f85606;font-weight:700;margin:0}
+.daraz-product-card .daraz-old-line{min-height:17px;display:flex;align-items:center;gap:6px;font-size:10px}
+.daraz-product-card .daraz-card-rating{margin-top:4px;font-size:10px}
+.daraz-product-card .daraz-card-category{display:none}
+.daraz-product-card .wish{width:25px;height:25px;top:6px;right:6px;background:#ffffffdf}
+@media(max-width:1050px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.daraz-product-card .productbody{padding:7px 8px 9px}.daraz-product-card .productbody h3{font-size:11px;min-height:30px}.daraz-product-card .daraz-price{font-size:15px}}
