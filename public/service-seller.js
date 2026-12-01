@@ -20,4 +20,5 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
  const d=Object.fromEntries(new FormData(form));d.price=Number(d.price);if(btn)btn.disabled=true;msg.textContent='Publishing your service…';
  try{const r=await fetch('/api/seller/services',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(!r.ok)throw new Error(x.message||x.error||'Unable to publish service');msg.textContent=x.message||'Service published.';form.reset();await loadGigs()}catch(err){msg.textContent=err.message}finally{if(btn)btn.disabled=false}
 });
+window.addEventListener('leery:account-updated',loadGigs);
 loadGigs();
