@@ -8,11 +8,10 @@ function openProduct(id){location.href='/product/'+id}
 function setupHeroSlider(){
  const hero=document.querySelector('.hero-slider');if(!hero||hero.dataset.ready)return;hero.dataset.ready='1';
  const copy=hero.querySelector('.hero-copy'),stage=hero.querySelector('.hero-product-stage'),dots=[...hero.querySelectorAll('.slider-dots i')],arrows=[...hero.querySelectorAll('.hero-arrows button')];
- const pick=(ids)=>ids.map(id=>all.find(p=>Number(p.id)===id)).filter(Boolean);
  const slides=[
-  {kicker:'TECH THAT FITS YOUR DAY',title:'Smart essentials.<br><em>Everyday upgrades.</em>',desc:'Explore headphones, wearables and useful tech accessories.',cta:'Explore electronics',url:'/products?category=Electronics',ids:[1,2,17],tone:'tech'},
-  {kicker:'STYLE YOUR EVERYDAY',title:'Fresh finds.<br><em>Effortless style.</em>',desc:'Discover shoes, bags and wardrobe favourites.',cta:'Shop fashion',url:'/products?category=Fashion',ids:[3,4,11],tone:'style'},
-  {kicker:'MAKE HOME YOUR FAVOURITE',title:'Little upgrades.<br><em>Better living.</em>',desc:'Find thoughtful pieces for your home and daily routine.',cta:'Explore home finds',url:'/products?category=Home',ids:[5,6,13],tone:'home'}
+  {kicker:'TECH & EVERYDAY ESSENTIALS',title:'Upgrade your<br><em>everyday tech.</em>',desc:'Discover useful electronics, accessories and smart finds.',cta:'Explore electronics',url:'/products?category=Electronics',tone:'tech',image:'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&q=85',alt:'Modern electronics and technology products'},
+  {kicker:'THE EVERYDAY STYLE EDIT',title:'Find your next<br><em>favourite look.</em>',desc:'Explore fashion, bags, footwear and everyday essentials.',cta:'Shop fashion',url:'/products?category=Fashion',tone:'style',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=85',alt:'Fashion collection in a modern retail setting'},
+  {kicker:'HOME, MADE MORE YOU',title:'Thoughtful finds.<br><em>Better living.</em>',desc:'Refresh your space with practical home and lifestyle picks.',cta:'Explore home',url:'/products?category=Home',tone:'home',image:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=85',alt:'Warm modern home interior'}
  ];
  let active=0,timer=null,paused=false;
  function show(n){
@@ -20,12 +19,11 @@ function setupHeroSlider(){
   copy.querySelector('.hero-kicker').textContent=x.kicker;copy.querySelector('h1').innerHTML=x.title;copy.querySelector('p').textContent=x.desc;
   const link=copy.querySelector('.hero-btn');link.innerHTML=x.cta+' <b>›</b>';link.href=x.url;
   hero.dataset.tone=x.tone;
-  const products=pick(x.ids);
-  stage.innerHTML=products.map((p,i)=>'<a class="hero-product-shot shot-'+i+'" href="/product/'+Number(p.id)+'" aria-label="View '+esc(p.name)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" '+(i?'loading="lazy"':'')+'><span>'+esc(p.name)+'</span></a>').join('');
+  stage.innerHTML='<img class="hero-banner-image" src="'+esc(x.image)+'" alt="'+esc(x.alt)+'">';
   dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.setAttribute('aria-label','Show banner '+(i+1));d.setAttribute('role','button');d.tabIndex=0});
  }
  function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();if(!paused&&!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),5500)}
+ function start(){stop();if(!paused&&!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),6000)}
  arrows.forEach((b,i)=>b.addEventListener('click',()=>{show(active+(i===0?-1:1));start()}));
  dots.forEach((d,i)=>{d.style.cursor='pointer';d.addEventListener('click',()=>{show(i);start()});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);start()}})});
  hero.addEventListener('mouseenter',()=>{paused=true;stop()});hero.addEventListener('mouseleave',()=>{paused=false;start()});
@@ -33,10 +31,14 @@ function setupHeroSlider(){
  document.addEventListener('visibilitychange',start);show(0);start();
 }
 function setupCampaignBanners(){
- const sets={electronics:[1,2],home:[5,6],fashion:[3,4]};
+ const images={
+  electronics:'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&q=85',
+  home:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=85',
+  fashion:'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=85'
+ };
  document.querySelectorAll('[data-campaign]').forEach(el=>{
-  const key=el.dataset.campaign,slot=el.querySelector('.campaign-photo');
-  const items=(sets[key]||[]).map(id=>all.find(p=>Number(p.id)===id)).filter(Boolean);
-  if(slot)slot.innerHTML=items.map((p,i)=>'<img class="campaign-product campaign-product-'+i+'" src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">').join('');
+  const key=el.dataset.campaign;if(!images[key])return;
+  el.style.backgroundImage='linear-gradient(90deg,rgba(20,24,32,.82),rgba(20,24,32,.14)),url("'+images[key]+'")';
+  const photo=el.querySelector('.campaign-photo');if(photo)photo.remove();
  });
 }
