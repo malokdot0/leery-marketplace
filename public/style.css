@@ -329,6 +329,7 @@ input,select,textarea{max-width:100%}
 }
 @media(max-width:760px){
  html{scroll-padding-top:100px}
+ main.wide{display:flex;flex-direction:column;gap:0}
  .wide{width:min(100% - 28px,var(--content))}
  .topline{display:none}
  .header{position:sticky;top:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;padding:10px 14px;box-shadow:0 2px 10px rgba(25,30,40,.07)}
