@@ -925,3 +925,59 @@ footer{margin-top:22px}
  .checkout-back{font-size:9px}
  .footer-columns{gap:20px 12px}
 }
+
+
+/* Seller dashboard: visible listing rows and responsive states */
+.seller-listings{display:grid;gap:8px;margin-top:12px}
+.seller-listing{display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px;border:1px solid #ededed;border-radius:7px;background:#fff}
+.seller-listing-icon{width:40px;height:40px;border-radius:7px;background:#fff3eb;display:grid;place-items:center;font-size:21px}
+.seller-listing>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.seller-listing>div b{font-size:12px;overflow-wrap:anywhere}
+.seller-listing>div small{font-size:10px;color:#888}
+.seller-listing>strong{font-size:12px;white-space:nowrap;color:#f57224}
+.seller-listing>a{font-size:10px;color:#f57224;text-decoration:none;white-space:nowrap}
+#sellerUpgradeBtn{margin:8px 8px 0 0}
+.seller-gate .muted{line-height:1.6}
+#productRows,#gigRows,#orderRows,#requestRows{overflow-wrap:anywhere;line-height:1.6}
+
+/* Campaign-first homepage hero and banners */
+.hero-slider{height:360px;min-height:360px;padding:0;grid-template-columns:43% 57%;border-radius:8px!important;overflow:hidden}
+.hero-copy{max-width:none;padding:34px 30px 34px 38px}
+.hero-copy h1{font-size:clamp(30px,3.1vw,44px);line-height:1.06}
+.hero-copy p{font-size:13px;max-width:340px}
+.hero-visual{height:100%;width:100%;overflow:hidden}
+.hero-product-stage{height:100%;width:100%;overflow:hidden}
+.hero-banner-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.10),transparent 35%,rgba(0,0,0,.06));pointer-events:none}
+.hero-slider[data-tone=tech]{background:linear-gradient(110deg,#eaf1f8,#d4e2f1)}
+.hero-slider[data-tone=style]{background:linear-gradient(110deg,#fff0ec,#f2d8d3)}
+.hero-slider[data-tone=home]{background:linear-gradient(110deg,#edf2e9,#d9e4d2)}
+.campaign-banners{gap:12px;margin:14px 0 18px}
+.campaign{height:178px;min-height:178px;padding:20px;border-radius:8px!important;background-size:cover!important;background-position:center!important;isolation:isolate}
+.campaign:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,18,25,.82) 0%,rgba(14,18,25,.48) 58%,rgba(14,18,25,.08) 100%);z-index:-1}
+.campaign-copy{width:88%;align-items:flex-start}
+.campaign-copy span{color:#fff;opacity:.84;font-size:8px;letter-spacing:1.3px}
+.campaign-copy b{color:#fff;font-size:20px;line-height:1.12;margin:9px 0}
+.campaign-copy small{color:#fff;font-size:10px}
+.campaign-photo{display:none!important}
+.hero-arrows button{width:32px;height:32px;background:#ffffffdf;border-color:#ffffff}
+@media(max-width:700px){
+ .hero-slider{height:235px;min-height:235px;grid-template-columns:48% 52%;padding:0}
+ .hero-copy{padding:17px 8px 17px 14px}
+ .hero-copy h1{font-size:23px;letter-spacing:-.7px}
+ .hero-copy p{font-size:10px;line-height:1.4}
+ .hero-kicker{font-size:7px;letter-spacing:1px}
+ .hero-banner-image{object-position:center}
+ .campaign-banners{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .campaign{height:122px;min-height:122px;padding:11px;border-radius:7px!important}
+ .campaign:last-child{display:flex;grid-column:span 2}
+ .campaign-copy{width:92%}
+ .campaign-copy b{font-size:15px}
+ .campaign-copy span{font-size:7px}
+ .campaign-copy small{font-size:8px}
+ .seller-listing{grid-template-columns:36px minmax(0,1fr);gap:8px}
+ .seller-listing-icon{width:34px;height:34px}
+ .seller-listing>strong{grid-column:2;grid-row:2}
+ .seller-listing>a{grid-column:2;grid-row:3}
+}
+@media(prefers-reduced-motion:reduce){.hero-slider,.hero-banner-image,.campaign{transition:none}}
