@@ -1138,7 +1138,17 @@ footer{margin-top:22px}
 @media(max-width:700px){
  .mobile-discovery{display:block;margin:0 -10px 12px;padding:0 10px}
  .mobile-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .market-hero,.home-category-shortcuts,.campaign-banners,.deal-section,.daily-choice,.catalog-section{display:none!important}
+ /* Keep the complete storefront: products first, then all homepage sections */
+  .mobile-discovery{order:1}
+  .mobile-product-grid .daraz-product-card:nth-child(n+5){display:none}
+  .market-hero{order:2;display:grid!important}
+  .home-category-shortcuts{order:3;display:grid!important}
+  .deal-section{order:4;display:block!important}
+  .campaign-banners{order:5;display:grid!important}
+  .daily-choice{order:6;display:block!important}
+  .catalog-section{order:7;display:block!important}
+  #all-products{order:8}
+  .market-hero .home-category-sidebar{display:none}
  .categorybar{display:flex;overflow-x:auto;white-space:nowrap;gap:18px;padding:8px 12px;scrollbar-width:none}
  .categorybar::-webkit-scrollbar{display:none}
  .categorybar>span{display:none}
