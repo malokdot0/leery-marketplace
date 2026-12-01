@@ -20,4 +20,5 @@ document.getElementById('productForm').addEventListener('submit',async e=>{
  const d=Object.fromEntries(new FormData(form));d.price=Number(d.price);d.stock=Number(d.stock);if(btn)btn.disabled=true;msg.textContent='Saving your product…';
  try{const r=await fetch('/api/seller/products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(!r.ok)throw new Error(x.message||x.error||'Unable to save product');msg.textContent=x.message||'Product saved.';form.reset();await loadProductDash()}catch(err){msg.textContent=err.message}finally{if(btn)btn.disabled=false}
 });
+window.addEventListener('leery:account-updated',loadProductDash);
 loadProductDash();
