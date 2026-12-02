@@ -342,7 +342,7 @@ input,select,textarea{max-width:100%}
  .header .seller-title small{font-size:9px}
  .categorybar{width:100%;padding:0 14px;min-height:40px;gap:20px;background:#fff;border-bottom:1px solid var(--line)}
  main.wide{width:100%;padding-left:0;padding-right:0}
- .mobile-discovery{display:block;order:2;margin:10px 0 14px;padding:0 10px}
+ .mobile-discovery{display:block;order:3;margin:10px 0 14px;padding:0 10px}
  .mobile-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .mobile-product-grid .daraz-product-card:nth-child(n+5){display:none}
  .mobile-product-grid .productart{aspect-ratio:1/1}
@@ -361,7 +361,7 @@ input,select,textarea{max-width:100%}
  .hero-product-stage,.hero-banner-image{min-height:190px}
  .hero-arrows{right:7px;bottom:7px}.hero-arrows button{width:27px;height:27px}
  .slider-dots{margin-top:10px}
- .home-category-shortcuts{order:3;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 10px 14px}
+ .home-category-shortcuts{order:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 10px 14px}
  .home-category-shortcuts>a{min-height:74px;border-radius:9px;padding:8px 3px}
  .home-category-shortcuts span{font-size:21px}.home-category-shortcuts b{font-size:9px}
  .campaign-banners{order:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 10px 14px}
